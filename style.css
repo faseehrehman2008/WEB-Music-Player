@@ -1,0 +1,793 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+body {
+
+    min-height: 100vh;
+
+    overflow: hidden;
+
+    font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
+
+    color: white;
+
+    background:
+        linear-gradient(
+            135deg,
+            #05072b,
+            #10145c,
+            #2b1265,
+            #090c36
+        );
+
+    display: flex;
+
+    align-items: flex-end;
+
+    justify-content: center;
+
+    padding-bottom: 110px;
+
+}
+
+
+/* =========================
+   BACKGROUND
+========================= */
+
+.background {
+
+    position: fixed;
+
+    inset: 0;
+
+    overflow: hidden;
+
+    z-index: -2;
+
+    background:
+        radial-gradient(
+            circle at 50% 45%,
+            rgba(222, 71, 195, .35),
+            transparent 35%
+        ),
+        linear-gradient(
+            180deg,
+            #06092d,
+            #101653,
+            #170b40
+        );
+
+}
+
+
+/* Glow */
+
+.glow {
+
+    position: absolute;
+
+    border-radius: 50%;
+
+    filter: blur(90px);
+
+    opacity: .5;
+
+}
+
+
+.glow-one {
+
+    width: 500px;
+
+    height: 300px;
+
+    background: #b537c7;
+
+    top: 25%;
+
+    left: 15%;
+
+}
+
+
+.glow-two {
+
+    width: 450px;
+
+    height: 300px;
+
+    background: #2438d9;
+
+    right: 10%;
+
+    top: 35%;
+
+}
+
+
+/* Waves */
+
+.wave {
+
+    position: absolute;
+
+    width: 130%;
+
+    height: 260px;
+
+    left: -15%;
+
+    border-radius: 50% 50% 0 0;
+
+    transform: rotate(-5deg);
+
+}
+
+
+.wave-one {
+
+    bottom: 25%;
+
+    background:
+        linear-gradient(
+            180deg,
+            rgba(57, 44, 145, .7),
+            rgba(11, 17, 69, .9)
+        );
+
+}
+
+
+.wave-two {
+
+    bottom: 12%;
+
+    background:
+        linear-gradient(
+            180deg,
+            rgba(37, 31, 111, .8),
+            rgba(5, 8, 40, 1)
+        );
+
+    transform: rotate(4deg);
+
+}
+
+
+.wave-three {
+
+    bottom: -5%;
+
+    background:
+        linear-gradient(
+            180deg,
+            rgba(18, 19, 78, .9),
+            #05072a
+        );
+
+    transform: rotate(-2deg);
+
+}
+
+
+/* Stars */
+
+.stars {
+
+    position: absolute;
+
+    inset: 0;
+
+    background-image:
+        radial-gradient(
+            white 1px,
+            transparent 1px
+        );
+
+    background-size: 110px 110px;
+
+    opacity: .35;
+
+}
+
+
+/* =========================
+   PLAYER
+========================= */
+
+.player {
+
+    width: min(1200px, 90%);
+
+    min-height: 190px;
+
+    padding: 28px 35px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 30px;
+
+    border-radius: 35px;
+
+    background:
+        rgba(25, 24, 65, .72);
+
+    border: 1px solid rgba(255, 255, 255, .18);
+
+    box-shadow:
+        0 25px 80px rgba(0, 0, 0, .45),
+        inset 0 1px 1px rgba(255, 255, 255, .08);
+
+    backdrop-filter: blur(25px);
+
+    position: relative;
+
+    z-index: 5;
+
+}
+
+
+/* =========================
+   ALBUM
+========================= */
+
+.album {
+
+    flex-shrink: 0;
+
+}
+
+
+.album-art {
+
+    width: 145px;
+
+    height: 145px;
+
+    border-radius: 50%;
+
+    padding: 5px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #ff6a8a,
+            #ff4fd8,
+            #673eff
+        );
+
+    box-shadow:
+        0 10px 35px rgba(211, 58, 216, .35);
+
+}
+
+
+.vinyl {
+
+    width: 100%;
+
+    height: 100%;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle,
+            #111 0 9%,
+            #d7d7d7 10% 11%,
+            #111 12% 30%,
+            #181818 31% 55%,
+            #090909 56%
+        );
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    position: relative;
+
+    animation:
+        spin 8s linear infinite;
+
+    animation-play-state: paused;
+
+}
+
+
+.vinyl i {
+
+    width: 35px;
+
+    height: 35px;
+
+    border-radius: 50%;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    background: #111;
+
+    color: #ff6bd6;
+
+    font-size: 14px;
+
+}
+
+
+.player.playing .vinyl {
+
+    animation-play-state: running;
+
+}
+
+
+@keyframes spin {
+
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+
+}
+
+
+/* =========================
+   SONG
+========================= */
+
+.song-section {
+
+    flex: 1;
+
+    min-width: 0;
+
+}
+
+
+.song-section h2 {
+
+    font-size: 23px;
+
+    margin-bottom: 7px;
+
+    white-space: nowrap;
+
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+
+}
+
+
+.song-section p {
+
+    color: #b8b5d5;
+
+    font-size: 15px;
+
+    margin-bottom: 20px;
+
+}
+
+
+/* =========================
+   PROGRESS
+========================= */
+
+.progress-container {
+
+    width: 100%;
+
+}
+
+
+#progress {
+
+    width: 100%;
+
+    height: 6px;
+
+    appearance: none;
+
+    background: rgba(255,255,255,.18);
+
+    border-radius: 10px;
+
+    cursor: pointer;
+
+}
+
+
+#progress::-webkit-slider-thumb {
+
+    appearance: none;
+
+    width: 17px;
+
+    height: 17px;
+
+    border-radius: 50%;
+
+    background: #e04edb;
+
+    box-shadow:
+        0 0 12px rgba(224,78,219,.7);
+
+}
+
+
+#progress::-moz-range-thumb {
+
+    width: 17px;
+
+    height: 17px;
+
+    border: none;
+
+    border-radius: 50%;
+
+    background: #e04edb;
+
+}
+
+
+.time {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    margin-top: 8px;
+
+    color: #aaa8c7;
+
+    font-size: 12px;
+
+}
+
+
+/* =========================
+   CONTROLS
+========================= */
+
+.controls {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 25px;
+
+    margin-left: 15px;
+
+}
+
+
+.controls button {
+
+    width: 38px;
+
+    height: 38px;
+
+    border: none;
+
+    background: transparent;
+
+    color: white;
+
+    cursor: pointer;
+
+    font-size: 18px;
+
+    transition: .2s;
+
+}
+
+
+.controls button:hover {
+
+    transform: scale(1.15);
+
+    color: #f36cdb;
+
+}
+
+
+.controls button.active {
+
+    color: #ed65da;
+
+}
+
+
+/* Play */
+
+.play-button {
+
+    width: 72px !important;
+
+    height: 72px !important;
+
+    border-radius: 50% !important;
+
+    background:
+        linear-gradient(
+            135deg,
+            #f35ccf,
+            #7650ef
+        ) !important;
+
+    font-size: 24px !important;
+
+    box-shadow:
+        0 8px 30px rgba(208, 71, 224, .4);
+
+}
+
+
+.play-button:hover {
+
+    transform: scale(1.08) !important;
+
+    color: white !important;
+
+}
+
+
+/* =========================
+   ADD BUTTON
+========================= */
+
+.add-button {
+
+    position: fixed;
+
+    top: 25px;
+
+    right: 30px;
+
+    z-index: 20;
+
+    padding: 12px 18px;
+
+    border-radius: 12px;
+
+    cursor: pointer;
+
+    background:
+        rgba(255,255,255,.1);
+
+    border:
+        1px solid rgba(255,255,255,.15);
+
+    backdrop-filter: blur(10px);
+
+    font-size: 14px;
+
+    transition: .2s;
+
+}
+
+
+.add-button:hover {
+
+    background:
+        rgba(255,255,255,.2);
+
+    transform: translateY(-2px);
+
+}
+
+
+.add-button i {
+
+    margin-right: 6px;
+
+}
+
+
+/* =========================
+   PLAYLIST
+========================= */
+
+.playlist {
+
+    position: fixed;
+
+    top: 25px;
+
+    left: 25px;
+
+    width: 300px;
+
+    max-height: 400px;
+
+    overflow-y: auto;
+
+    z-index: 20;
+
+}
+
+
+.song {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 10px 13px;
+
+    margin-bottom: 5px;
+
+    border-radius: 12px;
+
+    background:
+        rgba(255,255,255,.06);
+
+    cursor: pointer;
+
+    backdrop-filter: blur(10px);
+
+}
+
+
+.song:hover {
+
+    background:
+        rgba(255,255,255,.13);
+
+}
+
+
+.song.active {
+
+    background:
+        rgba(215,75,215,.25);
+
+}
+
+
+.song-info {
+
+    flex: 1;
+
+    min-width: 0;
+
+}
+
+
+.song-name {
+
+    font-size: 13px;
+
+    white-space: nowrap;
+
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+
+}
+
+
+.song-number {
+
+    color: #aaa;
+
+    font-size: 12px;
+
+}
+
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 850px) {
+
+    body {
+
+        padding-bottom: 30px;
+
+        overflow-y: auto;
+
+    }
+
+
+    .player {
+
+        width: 95%;
+
+        flex-direction: column;
+
+        text-align: center;
+
+        padding: 25px;
+
+    }
+
+
+    .song-section {
+
+        width: 100%;
+
+    }
+
+
+    .controls {
+
+        margin-left: 0;
+
+    }
+
+
+    .playlist {
+
+        position: static;
+
+        width: 90%;
+
+        max-width: 500px;
+
+        margin-top: 20px;
+
+    }
+
+
+    .add-button {
+
+        position: static;
+
+        margin-bottom: 15px;
+
+    }
+
+}
+
+
+@media (max-width: 500px) {
+
+    .album-art {
+
+        width: 120px;
+
+        height: 120px;
+
+    }
+
+
+    .controls {
+
+        gap: 10px;
+
+    }
+
+
+    .play-button {
+
+        width: 60px !important;
+
+        height: 60px !important;
+
+    }
+
+}

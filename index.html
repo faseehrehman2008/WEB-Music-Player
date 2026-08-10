@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Music Player</title>
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Background -->
+    <div class="background">
+
+        <div class="glow glow-one"></div>
+        <div class="glow glow-two"></div>
+
+        <div class="wave wave-one"></div>
+        <div class="wave wave-two"></div>
+        <div class="wave wave-three"></div>
+
+        <div class="stars"></div>
+
+    </div>
+
+
+    <!-- Playlist -->
+    <div class="playlist" id="playlist"></div>
+
+
+    <!-- Music Player -->
+    <div class="player">
+
+        <!-- Album -->
+        <div class="album">
+
+            <div class="album-art">
+
+                <div class="vinyl">
+
+                    <i class="fa-solid fa-music"></i>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Song Information -->
+        <div class="song-section">
+
+            <h2 id="songTitle">
+                Loading...
+            </h2>
+
+            <p id="artist">
+                Please wait
+            </p>
+
+
+            <!-- Progress -->
+            <div class="progress-container">
+
+                <input
+                    type="range"
+                    id="progress"
+                    min="0"
+                    max="100"
+                    value="0"
+                >
+
+                <div class="time">
+
+                    <span id="currentTime">
+                        0:00
+                    </span>
+
+                    <span id="duration">
+                        0:00
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Controls -->
+        <div class="controls">
+
+            <button id="shuffle" title="Shuffle">
+
+                <i class="fa-solid fa-shuffle"></i>
+
+            </button>
+
+
+            <button id="previous" title="Previous">
+
+                <i class="fa-solid fa-backward-step"></i>
+
+            </button>
+
+
+            <button
+                id="play"
+                class="play-button"
+                title="Play"
+            >
+
+                <i class="fa-solid fa-play"></i>
+
+            </button>
+
+
+            <button id="next" title="Next">
+
+                <i class="fa-solid fa-forward-step"></i>
+
+            </button>
+
+
+            <button id="repeat" title="Repeat">
+
+                <i class="fa-solid fa-repeat"></i>
+
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- Audio -->
+    <audio id="music"></audio>
+
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
